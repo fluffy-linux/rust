@@ -16,3 +16,7 @@ Cargo.lock linguist-generated=false
 *.ico binary
 *.woff binary
 *.woff2 binary
+
+# As their checksums have them.
+vendor/** -text
+library/vendor/** -text
