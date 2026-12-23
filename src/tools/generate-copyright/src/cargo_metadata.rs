@@ -51,7 +51,8 @@ pub fn get_metadata_and_notices(
     root_path: &Path,
     manifest_paths: &[PathBuf],
 ) -> Result<BTreeMap<Package, PackageMetadata>, Error> {
-    let mut output = get_metadata(cargo, cargo_home_path, root_path, manifest_paths)?;
+    let mut output =
+        get_metadata(cargo, cargo_home_path, vendor_path, root_path, manifest_paths)?;
 
     // Now for each dependency we found, go and grab any important looking files
     for (package, metadata) in output.iter_mut() {
@@ -68,6 +69,7 @@ pub fn get_metadata_and_notices(
 pub fn get_metadata(
     cargo: &Path,
     cargo_home_path: &Path,
+    vendor_path: &Path,
     root_path: &Path,
     manifest_paths: &[PathBuf],
 ) -> Result<BTreeMap<Package, PackageMetadata>, Error> {
@@ -87,6 +89,7 @@ pub fn get_metadata(
 
             if package_manifest_path.starts_with(root_path)
                 && !package_manifest_path.starts_with(cargo_home_path)
+                && !package_manifest_path.starts_with(vendor_path)
             {
                 // it's an in-tree dependency and reuse covers it
                 continue;

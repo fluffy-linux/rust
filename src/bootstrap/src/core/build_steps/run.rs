@@ -12,7 +12,7 @@ use clap_complete::{Generator, shells};
 use crate::core::build_steps::dist::distdir;
 use crate::core::build_steps::test;
 use crate::core::build_steps::tool::{self, RustcPrivateCompilers, SourceType, Tool};
-use crate::core::build_steps::vendor::{VENDOR_DIR, Vendor, default_paths_to_vendor};
+use crate::core::build_steps::vendor::{VENDOR_DIR, Vendor};
 use crate::core::builder::{Builder, Kind, RunConfig, ShouldRun, Step, StepMetadata};
 use crate::core::config::TargetSelection;
 use crate::core::config::flags::{get_completion, top_level_help};
@@ -254,15 +254,11 @@ impl Step for GenerateCopyright {
         let dest = builder.out.join("COPYRIGHT.html");
         let dest_libstd = builder.out.join("COPYRIGHT-library.html");
 
-        let paths_to_vendor = default_paths_to_vendor(builder);
-        for (_, submodules) in &paths_to_vendor {
-            for submodule in submodules {
-                builder.build.require_submodule(submodule, None);
-            }
-        }
-        let cargo_manifests = paths_to_vendor
+        // The workspaces that what is installed comes from, whose crates are the
+        // ones vendored here.
+        let cargo_manifests = ["Cargo.toml", "src/tools/cargo/Cargo.toml", "library/Cargo.toml"]
+            .map(|path| builder.src.join(path).to_str().unwrap().to_string())
             .into_iter()
-            .map(|(path, _submodules)| path.to_str().unwrap().to_string())
             .inspect(|path| assert!(!path.contains(','), "{path} contains a comma in its name"))
             .collect::<Vec<_>>()
             .join(",");
