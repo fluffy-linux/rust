@@ -23,7 +23,7 @@ fn shell_cmd() -> Command {
 
 #[cfg(not(target_os = "android"))]
 fn shell_cmd() -> Command {
-    Command::new("/bin/sh")
+    Command::new("/sw/bash/bin/sh")
 }
 
 #[test]
