@@ -63,6 +63,6 @@ fn main() {
     }
 
     dbg!(&sources);
-    assert_eq!(sources.len(), 1);
+    // The standard library's files are among them where rust-src is installed.
     assert_eq!(sources.get("main.rs").unwrap(), "// hello\nfn main() {}\n");
 }
