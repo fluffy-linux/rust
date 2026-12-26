@@ -649,6 +649,9 @@
 //@ revisions: wasm64_unknown_unknown
 //@ [wasm64_unknown_unknown] compile-flags: --target wasm64-unknown-unknown
 //@ [wasm64_unknown_unknown] needs-llvm-components: webassembly
+//@ revisions: wasm64_unknown_linux_gnu
+//@ [wasm64_unknown_linux_gnu] compile-flags: --target wasm64-unknown-linux-gnu
+//@ [wasm64_unknown_linux_gnu] needs-llvm-components: webassembly
 //@ revisions: x86_64_fortanix_unknown_sgx
 //@ [x86_64_fortanix_unknown_sgx] compile-flags: --target x86_64-fortanix-unknown-sgx
 //@ [x86_64_fortanix_unknown_sgx] needs-llvm-components: x86
