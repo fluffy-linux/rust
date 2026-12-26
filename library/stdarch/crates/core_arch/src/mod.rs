@@ -199,7 +199,8 @@ pub mod arch {
     /// generated in your program. This means to generate a binary without SIMD
     /// you'll need to avoid both options above plus calling into any intrinsics
     /// in this module.
-    #[cfg(any(target_arch = "wasm32", doc))]
+    // (Crates know the vector instructions, target_feature = "simd128", by this name: so Linux's wasm64 has it, too.)
+    #[cfg(any(target_arch = "wasm32", all(target_arch = "wasm64", target_os = "linux"), doc))]
     #[doc(cfg(target_arch = "wasm32"))]
     #[stable(feature = "simd_wasm32", since = "1.33.0")]
     pub mod wasm32 {
@@ -221,7 +222,7 @@ pub mod arch {
     /// Platform-specific intrinsics for the `wasm` target family.
     ///
     /// See the [module documentation](../index.html) for more details.
-    #[cfg(any(target_family = "wasm", doc))]
+    #[cfg(any(target_family = "wasm", target_arch = "wasm64", doc))]
     #[doc(cfg(target_family = "wasm"))]
     #[unstable(feature = "simd_wasm64", issue = "90599")]
     pub mod wasm {
@@ -357,7 +358,7 @@ mod riscv32;
 #[doc(cfg(any(target_arch = "riscv64")))]
 mod riscv64;
 
-#[cfg(any(target_family = "wasm", doc))]
+#[cfg(any(target_family = "wasm", target_arch = "wasm64", doc))]
 #[doc(cfg(target_family = "wasm"))]
 mod wasm32;
 

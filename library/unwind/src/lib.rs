@@ -4,7 +4,7 @@
 #![feature(link_cfg)]
 #![feature(staged_api)]
 #![cfg_attr(
-    all(target_family = "wasm", any(not(target_os = "emscripten"), emscripten_wasm_eh)),
+    any(all(target_family = "wasm", any(not(target_os = "emscripten"), emscripten_wasm_eh)), all(target_arch = "wasm64", target_os = "linux")),
     feature(link_llvm_intrinsics, simd_wasm64, asm_experimental_arch)
 )]
 #![allow(internal_features)]
@@ -26,6 +26,11 @@ cfg_select! {
         target_os = "nuttx",
     ) => {
         // These "unix" family members do not have unwinder.
+    }
+    // One more machine of Linux, whose unwinder is WebAssembly's engine.
+    all(target_arch = "wasm64", target_os = "linux") => {
+        mod wasm;
+        pub use wasm::*;
     }
     any(
         unix,
@@ -135,6 +140,7 @@ unsafe extern "C" {}
 // don't want to duplicate it here.
 #[cfg(all(
     target_os = "linux",
+    not(target_arch = "wasm64"),
     any(target_env = "gnu", target_env = "uclibc"),
     not(feature = "llvm-libunwind"),
     not(feature = "system-llvm-libunwind")
