@@ -246,6 +246,8 @@ mod arch {
 
 #[cfg(any(
     target_arch = "aarch64",
+    // Linux on WebAssembly has arm64's structures.
+    target_arch = "wasm64",
     // Arm64EC is Windows-only, but docs are always build as Linux, so re-use AArch64 for Arm64EC.
     all(doc, target_arch = "arm64ec")
 ))]

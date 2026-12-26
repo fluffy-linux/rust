@@ -28,7 +28,9 @@ fn main() {
 
     // Forcibly enable memory intrinsics on wasm & SGX as we don't have a libc to
     // provide them.
-    if (cfg.target_triple.contains("wasm") && !cfg.target_triple.contains("wasi"))
+    if (cfg.target_triple.contains("wasm")
+        && !cfg.target_triple.contains("wasi")
+        && !cfg.target_triple.contains("linux-gnu"))
         || (cfg.target_triple.contains("sgx") && cfg.target_triple.contains("fortanix"))
         || cfg.target_triple.contains("-none")
         || cfg.target_triple.contains("nvptx")
